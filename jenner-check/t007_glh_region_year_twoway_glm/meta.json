@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_glh_region_year_twoway_glm",
+  "source_file": "P2743266-CODE-GLH.sas",
+  "source_blob_sha": "ca271511bf9fe9652dee8f71869cba45fb8258eb",
+  "source_commit": "77be51bf4ab6a16fa2478deb5a46ed257780dcd3",
+  "notes": "Data prep plus Region*Year two-way PROC GLM, with and without interaction. Mock CSV data; relative paths."
+}

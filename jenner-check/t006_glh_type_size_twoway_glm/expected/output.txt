@@ -1,0 +1,1268 @@
+                                                   SIXFORM- CONTENTS               04:01 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.SIXFORM_ORIGINAL    Observations          10
+                         Member Type          DATA                     Variables             8
+                         Engine               PARQUET                  Indexes               0
+                         Created              11/30/2026 04:01:54      Deleted Observations  0
+                         Last Modified        11/30/2026 04:01:54      Compressed            NO
+                         Protection                                    Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Variables in Creation Order
+
+                                     #    Variable            Type    Len    Format
+
+                                     1    Institute_Type      Char     32    $32.
+                                     2    Region              Char     32    $32.
+                                     3    Total_GLH_Year_1    Num       8    BEST8.
+                                     4    Learners_1          Num       8    BEST8.
+                                     5    Total_GLH_Year_2    Num       8    BEST8.
+                                     6    Learners_2          Num       8    BEST8.
+                                     7    Total_GLH_Year_3    Num       8    BEST8.
+                                     8    Learners_3          Num       8    BEST8.
+
+                                                     FE - CONTENTS                 04:01 Monday, November 30, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                    Data Set Name        WORK.FURTHEREDUCATION_ORIGINAL    Observations          10
+                    Member Type          DATA                              Variables             8
+                    Engine               PARQUET                           Indexes               0
+                    Created              11/30/2026 04:01:54               Deleted Observations  0
+                    Last Modified        11/30/2026 04:01:54               Compressed            NO
+                    Protection                                             Sorted                NO
+                    Data Set Type
+                    Label
+                    Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Variables in Creation Order
+
+                                    #    Variable            Type    Len    Format
+
+                                    1    Institute_Type      Char     32    $CHAR32.
+                                    2    Region              Char     32    $CHAR32.
+                                    3    Total_GLH_Year_1    Num       8    BEST8.
+                                    4    Learners_1          Num       8    BEST12.
+                                    5    Total_GLH_Year_2    Num       8    BEST8.
+                                    6    Learners_2          Num       8    BEST8.
+                                    7    Total_GLH_Year_3    Num       8    BEST8.
+                                    8    Learners_3          Num       8    BEST8.
+
+                                                  SIX FORM INSTITUIONS             04:01 Monday, November 30, 2026     3
+
+                                                                                     Total_                   Total_
+                                                                                       GLH_    Learners_        GLH_
+    Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+     1     Sixth Form College                  North East                            741088         1890      788242
+     2     Sixth Form College                  North West                           1220872         2840     1094908
+     3     Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+     4     Sixth Form College                  East Midlands                        1434879         3627     1468545
+     5     Sixth Form College                  West Midlands                        1350411         2463     1435804
+     6     Sixth Form College                  East of England                      1567657         2943     1470128
+     7     Sixth Form College                  London                               1753139         3331     1657244
+     8     Sixth Form College                  South East                           1853131         4195     1951667
+     9     Sixth Form College                  South West                           1797297         4047     1961635
+
+                          Total_
+           Learners_        GLH_    Learners_
+    Obs        2          Year_3        3
+
+     1          1742      749429         1374
+     2          2663     1167892         2926
+     3          2662     1099898         2524
+     4          3002     1475512         2945
+     5          2679     1324879         2768
+     6          3117     1559961         3432
+     7          4273     1708367         4399
+     8          3488     1927097         4641
+     9          3813     1825439         4170
+
+                                                     FE INSTITUIONS                04:01 Monday, November 30, 2026     4
+
+                                                                                   Total_                      Total_
+                                                                                     GLH_                        GLH_
+  Obs    Institute_Type                      Region                                Year_1      Learners_1      Year_2
+
+   1     FE College                          North East                           2765418            7893     2354346
+   2     FE College                          North West                           2486095            8034     2407089
+   3     FE College                          Yorkshire and The Humber             4021598           11061     4194442
+   4     FE College                          East Midlands                        3805003           10437     3579359
+   5     FE College                          West Midlands                        3337378           11048     3734023
+   6     FE College                          East of England                      4737804            9182     4667274
+   7     FE College                          London                               3564722           10707     3653463
+   8     FE College                          South East                           5069447           10780     4262262
+   9     FE College                          South West                           5169650           13165     5353635
+
+                        Total_
+         Learners_        GLH_    Learners_
+  Obs        2          Year_3        3
+
+   1          5027     2334201         5361
+   2          5308     2551939         5133
+   3          8183     3471014         7376
+   4         10462     3717359         9346
+   5         12050     3302971         9792
+   6         11867     4479006        12954
+   7         11823     4051120         9930
+   8         10927     4637534         8965
+   9         15093     4946163         9979
+
+                                             MERGED SIXFORM & FE - CONTENTS        04:01 Monday, November 30, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                       Data Set Name        WORK.MERGED_COMBINED_DATA    Observations          18
+                       Member Type          DATA                         Variables             8
+                       Engine               PARQUET                      Indexes               0
+                       Created              11/30/2026 04:01:54          Deleted Observations  0
+                       Last Modified        11/30/2026 04:01:54          Compressed            NO
+                       Protection                                        Sorted                NO
+                       Data Set Type
+                       Label
+                       Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Variables in Creation Order
+
+                                     #    Variable            Type    Len    Format
+
+                                     1    Institute_Type      Char     32    $32.
+                                     2    Region              Char     32    $32.
+                                     3    Total_GLH_Year_1    Num       8    BEST8.
+                                     4    Learners_1          Num       8    BEST8.
+                                     5    Total_GLH_Year_2    Num       8    BEST8.
+                                     6    Learners_2          Num       8    BEST8.
+                                     7    Total_GLH_Year_3    Num       8    BEST8.
+                                     8    Learners_3          Num       8    BEST8.
+
+                                               SIXFORM & FE INSTITUTIONS           04:01 Monday, November 30, 2026     6
+
+                                                                                  Total_                   Total_
+                                                                                    GLH_    Learners_        GLH_
+ Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+   1    Sixth Form College                  North East                            741088         1890      788242
+   2    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+   3    Sixth Form College                  North West                           1220872         2840     1094908
+   4    Sixth Form College                  West Midlands                        1350411         2463     1435804
+   5    Sixth Form College                  East Midlands                        1434879         3627     1468545
+   6    Sixth Form College                  East of England                      1567657         2943     1470128
+   7    Sixth Form College                  London                               1753139         3331     1657244
+   8    Sixth Form College                  South West                           1797297         4047     1961635
+   9    Sixth Form College                  South East                           1853131         4195     1951667
+  10    FE College                          North West                           2486095         8034     2407089
+  11    FE College                          North East                           2765418         7893     2354346
+  12    FE College                          West Midlands                        3337378        11048     3734023
+  13    FE College                          East Midlands                        3805003        10437     3579359
+  14    FE College                          London                               3564722        10707     3653463
+  15    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  16    FE College                          East of England                      4737804         9182     4667274
+  17    FE College                          South East                           5069447        10780     4262262
+  18    FE College                          South West                           5169650        13165     5353635
+
+                       Total_
+        Learners_        GLH_    Learners_                              Average_                            Total_GLH_
+ Obs        2          Year_3        3              Total_GLH          Total_GLH     Total_Learners     Per_Learners_1
+
+   1         1742      749429         1374         2278759.00          759586.33            5006.00             392.11
+   2         2662     1099898         2524         3329351.00         1109783.67            7332.00             524.20
+   3         2663     1167892         2926         3483672.00         1161224.00            8429.00             429.88
+   4         2679     1324879         2768         4111094.00         1370364.67            7910.00             548.28
+   5         3002     1475512         2945         4378936.00         1459645.33            9574.00             395.61
+   6         3117     1559961         3432         4597746.00         1532582.00            9492.00             532.67
+   7         4273     1708367         4399         5118750.00         1706250.00           12003.00             526.31
+   8         3813     1825439         4170         5584371.00         1861457.00           12030.00             444.11
+   9         3488     1927097         4641         5731895.00         1910631.67           12324.00             441.75
+  10         5308     2551939         5133         7445123.00         2481707.67           18475.00             309.45
+  11         5027     2334201         5361         7453965.00         2484655.00           18281.00             350.36
+  12        12050     3302971         9792        10374372.00         3458124.00           32890.00             302.08
+  13        10462     3717359         9346        11101721.00         3700573.67           30245.00             364.57
+  14        11823     4051120         9930        11269305.00         3756435.00           32460.00             332.93
+  15         8183     3471014         7376        11687054.00         3895684.67           26620.00             363.58
+  16        11867     4479006        12954        13884084.00         4628028.00           34003.00             515.99
+  17        10927     4637534         8965        13969243.00         4656414.33           30672.00             470.26
+  18        15093     4946163         9979        15469448.00         5156482.67           38237.00             392.68
+
+
+             Total_GLH_         Total_GLH_       Average_GLH_
+ Obs     Per_Learners_2     Per_Learners_3        Per_Learner    Institute_Size
+
+   1             452.49             545.44             455.21    Small-medium
+   2             414.92             435.78             454.08    Medium
+   3             411.16             399.14             413.30    Medium
+   4             535.95             478.64             519.73    Medium
+   5             489.19             501.02             457.38    Medium
+   6             471.65             454.53             484.38    Medium
+   7             387.84             388.35             426.46    Medium
+   8             514.46             437.76             464.20    Medium
+   9             559.54             415.23             465.10    Medium
+  10             453.48             497.16             402.98    Large-medium
+  11             468.34             435.40             407.74    Large-medium
+  12             309.88             337.31             315.43    Large
+  13             342.13             397.75             367.06    Large
+  14             309.01             407.97             347.18    Large
+  15             512.58             470.58             439.03    Large
+  16             393.30             345.76             408.32    Large
+  17             390.07             517.29             455.44    Large
+  18             354.71             495.66             404.57    Large
+
+                                          SIXFORM & FE INSTITUTIONS - CONTENTS     04:01 Monday, November 30, 2026     7
+
+                                                 The CONTENTS Procedure
+
+                       Data Set Name        WORK.COMBINED_DATA_SIZE    Observations          18
+                       Member Type          DATA                       Variables             16
+                       Engine               PARQUET                    Indexes               0
+                       Created              11/30/2026 04:01:54        Deleted Observations  0
+                       Last Modified        11/30/2026 04:01:54        Compressed            NO
+                       Protection                                      Sorted                YES
+                       Data Set Type
+                       Label
+                       Encoding             utf-8  Unicode (UTF-8)
+
+
+                                              Variables in Creation Order
+
+                                 #    Variable                    Type    Len    Format
+
+                                 1    Institute_Type              Char     32    $32.
+                                 2    Region                      Char     32    $32.
+                                 3    Total_GLH_Year_1            Num       8    BEST8.
+                                 4    Learners_1                  Num       8    BEST8.
+                                 5    Total_GLH_Year_2            Num       8    BEST8.
+                                 6    Learners_2                  Num       8    BEST8.
+                                 7    Total_GLH_Year_3            Num       8    BEST8.
+                                 8    Learners_3                  Num       8    BEST8.
+                                 9    Total_GLH                   Num       8    15.2
+                                10    Average_Total_GLH           Num       8    15.2
+                                11    Total_Learners              Num       8    15.2
+                                12    Total_GLH_Per_Learners_1    Num       8    15.2
+                                13    Total_GLH_Per_Learners_2    Num       8    15.2
+                                14    Total_GLH_Per_Learners_3    Num       8    15.2
+                                15    Average_GLH_Per_Learner     Num       8    15.2
+                                16    Institute_Size              Char     32    $32.
+
+
+                                                    Sort Information
+
+                                       Sortedby                Average_Total_GLH
+                                       Validated               YES
+                                       Character Set           ASCII
+
+                              FREQUENCY OF MISSING VALUES BASED ON INSTITUTE TYPE & REGION                             8
+                                                                                   04:01 Monday, November 30, 2026
+
+                                                   The FREQ Procedure
+
+                                           Table of Institute_Type by Region
+
+      Institute_Type     Region
+
+      Frequency         |
+      Percent           |
+      Row Pct           |
+      Col Pct           |East Mid|East of |London  |North Ea|North We|South Ea|South We|West Mid|Yorkshir|  Total
+                        |lands   |England |        |st      |st      |st      |st      |lands   |e and Th|
+                        |        |        |        |        |        |        |        |        |e Humber|
+      ------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+      FE College        |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      9
+                        |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |  50.00
+                        |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |
+                        |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+      ------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+      Sixth Form College|      1 |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      1 |      9
+                        |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |   5.56 |  50.00
+                        |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |  11.11 |
+                        |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |  50.00 |
+      ------------------+--------+--------+--------+--------+--------+--------+--------+--------+--------+
+      Total                    2        2        2        2        2        2        2        2        2       18
+                           11.11    11.11    11.11    11.11    11.11    11.11    11.11    11.11    11.11   100.00
+
+
+                                                                      Cumulative    Cumulative
+                      Institute_Type        Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      FE College                    9     50.00            9        50.00
+                      Sixth Form College            9     50.00           18       100.00
+
+                                                                         Cumulative    Cumulative
+                   Region                      Frequency    Percent     Frequency      Percent
+                   ---------------------------------------------------------------------------------
+                   East Midlands                       2     11.11            2        11.11
+                   East of England                     2     11.11            4        22.22
+                   London                              2     11.11            6        33.33
+                   North East                          2     11.11            8        44.44
+                   North West                          2     11.11           10        55.56
+                   South East                          2     11.11           12        66.67
+                   South West                          2     11.11           14        77.78
+                   West Midlands                       2     11.11           16        88.89
+                   Yorkshire and The Humber            2     11.11           18       100.00
+                                          SIXFORM & FE INSTITUTIONS - CLEANED      04:01 Monday, November 30, 2026     9
+
+                                                                                  Total_                   Total_
+                                                                                    GLH_    Learners_        GLH_
+ Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+   1    Sixth Form College                  North East                            741088         1890      788242
+   2    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+   3    Sixth Form College                  North West                           1220872         2840     1094908
+   4    Sixth Form College                  West Midlands                        1350411         2463     1435804
+   5    Sixth Form College                  East Midlands                        1434879         3627     1468545
+   6    Sixth Form College                  East of England                      1567657         2943     1470128
+   7    Sixth Form College                  London                               1753139         3331     1657244
+   8    Sixth Form College                  South West                           1797297         4047     1961635
+   9    Sixth Form College                  South East                           1853131         4195     1951667
+  10    FE College                          North West                           2486095         8034     2407089
+  11    FE College                          North East                           2765418         7893     2354346
+  12    FE College                          West Midlands                        3337378        11048     3734023
+  13    FE College                          East Midlands                        3805003        10437     3579359
+  14    FE College                          London                               3564722        10707     3653463
+  15    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  16    FE College                          East of England                      4737804         9182     4667274
+  17    FE College                          South East                           5069447        10780     4262262
+  18    FE College                          South West                           5169650        13165     5353635
+
+                       Total_
+        Learners_        GLH_    Learners_                              Average_                            Total_GLH_
+ Obs        2          Year_3        3              Total_GLH          Total_GLH     Total_Learners     Per_Learners_1
+
+   1         1742      749429         1374         2278759.00          759586.33            5006.00             392.11
+   2         2662     1099898         2524         3329351.00         1109783.67            7332.00             524.20
+   3         2663     1167892         2926         3483672.00         1161224.00            8429.00             429.88
+   4         2679     1324879         2768         4111094.00         1370364.67            7910.00             548.28
+   5         3002     1475512         2945         4378936.00         1459645.33            9574.00             395.61
+   6         3117     1559961         3432         4597746.00         1532582.00            9492.00             532.67
+   7         4273     1708367         4399         5118750.00         1706250.00           12003.00             526.31
+   8         3813     1825439         4170         5584371.00         1861457.00           12030.00             444.11
+   9         3488     1927097         4641         5731895.00         1910631.67           12324.00             441.75
+  10         5308     2551939         5133         7445123.00         2481707.67           18475.00             309.45
+  11         5027     2334201         5361         7453965.00         2484655.00           18281.00             350.36
+  12        12050     3302971         9792        10374372.00         3458124.00           32890.00             302.08
+  13        10462     3717359         9346        11101721.00         3700573.67           30245.00             364.57
+  14        11823     4051120         9930        11269305.00         3756435.00           32460.00             332.93
+  15         8183     3471014         7376        11687054.00         3895684.67           26620.00             363.58
+  16        11867     4479006        12954        13884084.00         4628028.00           34003.00             515.99
+  17        10927     4637534         8965        13969243.00         4656414.33           30672.00             470.26
+  18        15093     4946163         9979        15469448.00         5156482.67           38237.00             392.68
+
+
+             Total_GLH_         Total_GLH_       Average_GLH_
+ Obs     Per_Learners_2     Per_Learners_3        Per_Learner    Institute_Size
+
+   1             452.49             545.44             455.21    Small-medium
+   2             414.92             435.78             454.08    Medium
+   3             411.16             399.14             413.30    Medium
+   4             535.95             478.64             519.73    Medium
+   5             489.19             501.02             457.38    Medium
+   6             471.65             454.53             484.38    Medium
+   7             387.84             388.35             426.46    Medium
+   8             514.46             437.76             464.20    Medium
+   9             559.54             415.23             465.10    Medium
+  10             453.48             497.16             402.98    Large-medium
+  11             468.34             435.40             407.74    Large-medium
+  12             309.88             337.31             315.43    Large
+  13             342.13             397.75             367.06    Large
+  14             309.01             407.97             347.18    Large
+  15             512.58             470.58             439.03    Large
+  16             393.30             345.76             408.32    Large
+  17             390.07             517.29             455.44    Large
+  18             354.71             495.66             404.57    Large
+
+                                   CHECK MISSING VALUES IN SIXFORM & FE INSTITUTIONS                                  10
+                                                                                   04:01 Monday, November 30, 2026
+
+                                     Analysis Variable : Average_GLH_Per_Learner
+
+                                                                                                         N
+ Institute_Type                    Institute_Size                    Region                            Obs   N  N Miss
+ ---------------------------------------------------------------------------------------------------------------------
+ FE College                        Large                             East Midlands                       1   1       0
+
+                                                                     East of England                     1   1       0
+
+                                                                     London                              1   1       0
+
+                                                                     South East                          1   1       0
+
+                                                                     South West                          1   1       0
+
+                                                                     West Midlands                       1   1       0
+
+                                                                     Yorkshire and The Humber            1   1       0
+
+                                   Large-medium                      North East                          1   1       0
+
+                                                                     North West                          1   1       0
+
+ Sixth Form College                Medium                            East Midlands                       1   1       0
+
+                                                                     East of England                     1   1       0
+
+                                                                     London                              1   1       0
+
+                                                                     North West                          1   1       0
+
+                                                                     South East                          1   1       0
+
+                                                                     South West                          1   1       0
+
+                                                                     West Midlands                       1   1       0
+
+                                                                     Yorkshire and The Humber            1   1       0
+
+                                   Small-medium                      North East                          1   1       0
+ ---------------------------------------------------------------------------------------------------------------------
+
+   Institute_Type                    Institute_Size                    Region                                 Minimum
+   ------------------------------------------------------------------------------------------------------------------
+   FE College                        Large                             East Midlands                      367.0597123
+
+                                                                       East of England                    408.3193836
+
+                                                                       London                             347.1751386
+
+                                                                       South East                         455.4395866
+
+                                                                       South West                         404.5675131
+
+                                                                       West Midlands                      315.4263302
+
+                                                                       Yorkshire and The Humber           439.0328325
+
+                                     Large-medium                      North East                         407.7438324
+
+                                                                       North West                         402.9836536
+
+   Sixth Form College                Medium                            East Midlands                      457.3778985
+
+                                                                       East of England                    484.3811631
+
+                                                                       London                             426.4558860
+
+                                                                       North West                         413.2960019
+
+                                                                       South East                         465.1002110
+
+                                                                       South West                         464.2037406
+
+                                                                       West Midlands                      519.7337547
+
+                                                                       Yorkshire and The Humber           454.0849700
+
+                                     Small-medium                      North East                         455.2055533
+   ------------------------------------------------------------------------------------------------------------------
+
+  Institute_Type                    Institute_Size                    Region                            Lower Quartile
+  --------------------------------------------------------------------------------------------------------------------
+  FE College                        Large                             East Midlands                        367.0597123
+
+                                                                      East of England                      408.3193836
+
+                                                                      London                               347.1751386
+
+                                                                      South East                           455.4395866
+
+                                                                      South West                           404.5675131
+
+                                                                      West Midlands                        315.4263302
+
+                                                                      Yorkshire and The Humber             439.0328325
+
+                                    Large-medium                      North East                           407.7438324
+
+                                                                      North West                           402.9836536
+
+  Sixth Form College                Medium                            East Midlands                        457.3778985
+
+                                                                      East of England                      484.3811631
+
+                                                                      London                               426.4558860
+
+                                                                      North West                           413.2960019
+
+                                                                      South East                           465.1002110
+
+                                                                      South West                           464.2037406
+
+                                                                      West Midlands                        519.7337547
+
+                                                                      Yorkshire and The Humber             454.0849700
+
+                                    Small-medium                      North East                           455.2055533
+  --------------------------------------------------------------------------------------------------------------------
+
+   Institute_Type                    Institute_Size                    Region                                  Median
+   ------------------------------------------------------------------------------------------------------------------
+   FE College                        Large                             East Midlands                      367.0597123
+
+                                                                       East of England                    408.3193836
+
+                                                                       London                             347.1751386
+
+                                                                       South East                         455.4395866
+
+                                                                       South West                         404.5675131
+
+                                                                       West Midlands                      315.4263302
+
+                                                                       Yorkshire and The Humber           439.0328325
+
+                                     Large-medium                      North East                         407.7438324
+
+                                                                       North West                         402.9836536
+
+   Sixth Form College                Medium                            East Midlands                      457.3778985
+
+                                                                       East of England                    484.3811631
+
+                                                                       London                             426.4558860
+
+                                                                       North West                         413.2960019
+
+                                                                       South East                         465.1002110
+
+                                                                       South West                         464.2037406
+
+                                                                       West Midlands                      519.7337547
+
+                                                                       Yorkshire and The Humber           454.0849700
+
+                                     Small-medium                      North East                         455.2055533
+   ------------------------------------------------------------------------------------------------------------------
+
+  Institute_Type                    Institute_Size                    Region                            Upper Quartile
+  --------------------------------------------------------------------------------------------------------------------
+  FE College                        Large                             East Midlands                        367.0597123
+
+                                                                      East of England                      408.3193836
+
+                                                                      London                               347.1751386
+
+                                                                      South East                           455.4395866
+
+                                                                      South West                           404.5675131
+
+                                                                      West Midlands                        315.4263302
+
+                                                                      Yorkshire and The Humber             439.0328325
+
+                                    Large-medium                      North East                           407.7438324
+
+                                                                      North West                           402.9836536
+
+  Sixth Form College                Medium                            East Midlands                        457.3778985
+
+                                                                      East of England                      484.3811631
+
+                                                                      London                               426.4558860
+
+                                                                      North West                           413.2960019
+
+                                                                      South East                           465.1002110
+
+                                                                      South West                           464.2037406
+
+                                                                      West Midlands                        519.7337547
+
+                                                                      Yorkshire and The Humber             454.0849700
+
+                                    Small-medium                      North East                           455.2055533
+  --------------------------------------------------------------------------------------------------------------------
+
+   Institute_Type                    Institute_Size                    Region                                 Maximum
+   ------------------------------------------------------------------------------------------------------------------
+   FE College                        Large                             East Midlands                      367.0597123
+
+                                                                       East of England                    408.3193836
+
+                                                                       London                             347.1751386
+
+                                                                       South East                         455.4395866
+
+                                                                       South West                         404.5675131
+
+                                                                       West Midlands                      315.4263302
+
+                                                                       Yorkshire and The Humber           439.0328325
+
+                                     Large-medium                      North East                         407.7438324
+
+                                                                       North West                         402.9836536
+
+   Sixth Form College                Medium                            East Midlands                      457.3778985
+
+                                                                       East of England                    484.3811631
+
+                                                                       London                             426.4558860
+
+                                                                       North West                         413.2960019
+
+                                                                       South East                         465.1002110
+
+                                                                       South West                         464.2037406
+
+                                                                       West Midlands                      519.7337547
+
+                                                                       Yorkshire and The Humber           454.0849700
+
+                                     Small-medium                      North East                         455.2055533
+   ------------------------------------------------------------------------------------------------------------------
+
+   Institute_Type                    Institute_Size                    Region                                   Range
+   ------------------------------------------------------------------------------------------------------------------
+   FE College                        Large                             East Midlands                        0.0000000
+
+                                                                       East of England                      0.0000000
+
+                                                                       London                               0.0000000
+
+                                                                       South East                           0.0000000
+
+                                                                       South West                           0.0000000
+
+                                                                       West Midlands                        0.0000000
+
+                                                                       Yorkshire and The Humber             0.0000000
+
+                                     Large-medium                      North East                           0.0000000
+
+                                                                       North West                           0.0000000
+
+   Sixth Form College                Medium                            East Midlands                        0.0000000
+
+                                                                       East of England                      0.0000000
+
+                                                                       London                               0.0000000
+
+                                                                       North West                           0.0000000
+
+                                                                       South East                           0.0000000
+
+                                                                       South West                           0.0000000
+
+                                                                       West Midlands                        0.0000000
+
+                                                                       Yorkshire and The Humber             0.0000000
+
+                                     Small-medium                      North East                           0.0000000
+   ------------------------------------------------------------------------------------------------------------------
+
+                               SORTING SIXFORM & FE INSTITUTIONS BASED ON INSTITUTE SIZE                              11
+                                                                                   04:01 Monday, November 30, 2026
+
+                                                                                  Total_                   Total_
+                                                                                    GLH_    Learners_        GLH_
+ Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+   1    FE College                          West Midlands                        3337378        11048     3734023
+   2    FE College                          East Midlands                        3805003        10437     3579359
+   3    FE College                          London                               3564722        10707     3653463
+   4    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+   5    FE College                          East of England                      4737804         9182     4667274
+   6    FE College                          South East                           5069447        10780     4262262
+   7    FE College                          South West                           5169650        13165     5353635
+   8    FE College                          North West                           2486095         8034     2407089
+   9    FE College                          North East                           2765418         7893     2354346
+  10    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  11    Sixth Form College                  North West                           1220872         2840     1094908
+  12    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  13    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  14    Sixth Form College                  East of England                      1567657         2943     1470128
+  15    Sixth Form College                  London                               1753139         3331     1657244
+  16    Sixth Form College                  South West                           1797297         4047     1961635
+  17    Sixth Form College                  South East                           1853131         4195     1951667
+  18    Sixth Form College                  North East                            741088         1890      788242
+
+                       Total_
+        Learners_        GLH_    Learners_                              Average_                            Total_GLH_
+ Obs        2          Year_3        3              Total_GLH          Total_GLH     Total_Learners     Per_Learners_1
+
+   1        12050     3302971         9792        10374372.00         3458124.00           32890.00             302.08
+   2        10462     3717359         9346        11101721.00         3700573.67           30245.00             364.57
+   3        11823     4051120         9930        11269305.00         3756435.00           32460.00             332.93
+   4         8183     3471014         7376        11687054.00         3895684.67           26620.00             363.58
+   5        11867     4479006        12954        13884084.00         4628028.00           34003.00             515.99
+   6        10927     4637534         8965        13969243.00         4656414.33           30672.00             470.26
+   7        15093     4946163         9979        15469448.00         5156482.67           38237.00             392.68
+   8         5308     2551939         5133         7445123.00         2481707.67           18475.00             309.45
+   9         5027     2334201         5361         7453965.00         2484655.00           18281.00             350.36
+  10         2662     1099898         2524         3329351.00         1109783.67            7332.00             524.20
+  11         2663     1167892         2926         3483672.00         1161224.00            8429.00             429.88
+  12         2679     1324879         2768         4111094.00         1370364.67            7910.00             548.28
+  13         3002     1475512         2945         4378936.00         1459645.33            9574.00             395.61
+  14         3117     1559961         3432         4597746.00         1532582.00            9492.00             532.67
+  15         4273     1708367         4399         5118750.00         1706250.00           12003.00             526.31
+  16         3813     1825439         4170         5584371.00         1861457.00           12030.00             444.11
+  17         3488     1927097         4641         5731895.00         1910631.67           12324.00             441.75
+  18         1742      749429         1374         2278759.00          759586.33            5006.00             392.11
+
+
+             Total_GLH_         Total_GLH_       Average_GLH_
+ Obs     Per_Learners_2     Per_Learners_3        Per_Learner    Institute_Size
+
+   1             309.88             337.31             315.43    Large
+   2             342.13             397.75             367.06    Large
+   3             309.01             407.97             347.18    Large
+   4             512.58             470.58             439.03    Large
+   5             393.30             345.76             408.32    Large
+   6             390.07             517.29             455.44    Large
+   7             354.71             495.66             404.57    Large
+   8             453.48             497.16             402.98    Large-medium
+   9             468.34             435.40             407.74    Large-medium
+  10             414.92             435.78             454.08    Medium
+  11             411.16             399.14             413.30    Medium
+  12             535.95             478.64             519.73    Medium
+  13             489.19             501.02             457.38    Medium
+  14             471.65             454.53             484.38    Medium
+  15             387.84             388.35             426.46    Medium
+  16             514.46             437.76             464.20    Medium
+  17             559.54             415.23             465.10    Medium
+  18             452.49             545.44             455.21    Small-medium
+
+                                COMPLETE INSTITUTION DATASET - SIXFORM AND FE INSTITUTE                               12
+                                                                                   04:01 Monday, November 30, 2026
+
+
+                                                                                  Total_                   Total_
+                                                                                    GLH_    Learners_        GLH_
+ Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+   1    FE College                          West Midlands                        3337378        11048     3734023
+   2    FE College                          West Midlands                        3337378        11048     3734023
+   3    FE College                          West Midlands                        3337378        11048     3734023
+   4    FE College                          East Midlands                        3805003        10437     3579359
+   5    FE College                          East Midlands                        3805003        10437     3579359
+   6    FE College                          East Midlands                        3805003        10437     3579359
+   7    FE College                          London                               3564722        10707     3653463
+   8    FE College                          London                               3564722        10707     3653463
+   9    FE College                          London                               3564722        10707     3653463
+  10    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  11    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  12    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  13    FE College                          East of England                      4737804         9182     4667274
+  14    FE College                          East of England                      4737804         9182     4667274
+  15    FE College                          East of England                      4737804         9182     4667274
+  16    FE College                          South East                           5069447        10780     4262262
+  17    FE College                          South East                           5069447        10780     4262262
+  18    FE College                          South East                           5069447        10780     4262262
+  19    FE College                          South West                           5169650        13165     5353635
+  20    FE College                          South West                           5169650        13165     5353635
+  21    FE College                          South West                           5169650        13165     5353635
+  22    FE College                          North West                           2486095         8034     2407089
+  23    FE College                          North West                           2486095         8034     2407089
+  24    FE College                          North West                           2486095         8034     2407089
+  25    FE College                          North East                           2765418         7893     2354346
+  26    FE College                          North East                           2765418         7893     2354346
+  27    FE College                          North East                           2765418         7893     2354346
+  28    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  29    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  30    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  31    Sixth Form College                  North West                           1220872         2840     1094908
+  32    Sixth Form College                  North West                           1220872         2840     1094908
+  33    Sixth Form College                  North West                           1220872         2840     1094908
+  34    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  35    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  36    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  37    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  38    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  39    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  40    Sixth Form College                  East of England                      1567657         2943     1470128
+  41    Sixth Form College                  East of England                      1567657         2943     1470128
+  42    Sixth Form College                  East of England                      1567657         2943     1470128
+  43    Sixth Form College                  London                               1753139         3331     1657244
+  44    Sixth Form College                  London                               1753139         3331     1657244
+  45    Sixth Form College                  London                               1753139         3331     1657244
+  46    Sixth Form College                  South West                           1797297         4047     1961635
+  47    Sixth Form College                  South West                           1797297         4047     1961635
+  48    Sixth Form College                  South West                           1797297         4047     1961635
+  49    Sixth Form College                  South East                           1853131         4195     1951667
+  50    Sixth Form College                  South East                           1853131         4195     1951667
+  51    Sixth Form College                  South East                           1853131         4195     1951667
+  52    Sixth Form College                  North East                            741088         1890      788242
+  53    Sixth Form College                  North East                            741088         1890      788242
+  54    Sixth Form College                  North East                            741088         1890      788242
+
+
+                       Total_
+        Learners_        GLH_    Learners_                              Average_                          Average_GLH_
+ Obs        2          Year_3        3              Total_GLH          Total_GLH     Total_Learners        Per_Learner
+
+   1        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   2        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   3        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   4        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   5        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   6        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   7        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+   8        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+   9        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+  10         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  11         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  12         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  13        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  14        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  15        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  16        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  17        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  18        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  19        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  20        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  21        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  22         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  23         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  24         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  25         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  26         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  27         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  28         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  29         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  30         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  31         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  32         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  33         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  34         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  35         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  36         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  37         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  38         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  39         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  40         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  41         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  42         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  43         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  44         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  45         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  46         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  47         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  48         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  49         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  50         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  51         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  52         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+  53         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+  54         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+
+                                                      Total_
+                                                       GLH_
+                                            Year_      Per_
+ Obs    Institute_Size                        id     Learner    Year
+
+   1    Large                                  1     302.080      1
+   2    Large                                  1     309.877      2
+   3    Large                                  1     337.313      3
+   4    Large                                  2     364.569      1
+   5    Large                                  2     342.130      2
+   6    Large                                  2     397.749      3
+   7    Large                                  3     332.934      1
+   8    Large                                  3     309.013      2
+   9    Large                                  3     407.968      3
+  10    Large                                  4     363.584      1
+  11    Large                                  4     512.580      2
+  12    Large                                  4     470.582      3
+  13    Large                                  5     515.988      1
+  14    Large                                  5     393.299      2
+  15    Large                                  5     345.762      3
+  16    Large                                  6     470.264      1
+  17    Large                                  6     390.067      2
+  18    Large                                  6     517.293      3
+  19    Large                                  7     392.681      1
+  20    Large                                  7     354.710      2
+  21    Large                                  7     495.657      3
+  22    Large-medium                           8     309.447      1
+  23    Large-medium                           8     453.483      2
+  24    Large-medium                           8     497.163      3
+  25    Large-medium                           9     350.363      1
+  26    Large-medium                           9     468.340      2
+  27    Large-medium                           9     435.404      3
+  28    Medium                                10     524.203      1
+  29    Medium                                10     414.918      2
+  30    Medium                                10     435.776      3
+  31    Medium                                11     429.885      1
+  32    Medium                                11     411.156      2
+  33    Medium                                11     399.143      3
+  34    Medium                                12     548.279      1
+  35    Medium                                12     535.948      2
+  36    Medium                                12     478.641      3
+  37    Medium                                13     395.610      1
+  38    Medium                                13     489.189      2
+  39    Medium                                13     501.023      3
+  40    Medium                                14     532.673      1
+  41    Medium                                14     471.648      2
+  42    Medium                                14     454.534      3
+  43    Medium                                15     526.310      1
+  44    Medium                                15     387.841      2
+  45    Medium                                15     388.353      3
+  46    Medium                                16     444.106      1
+  47    Medium                                16     514.460      2
+  48    Medium                                16     437.755      3
+  49    Medium                                17     441.748      1
+  50    Medium                                17     559.538      2
+  51    Medium                                17     415.233      3
+  52    Small-medium                          18     392.110      1
+  53    Small-medium                          18     452.493      2
+  54    Small-medium                          18     545.436      3
+
+                                COMPLETE INSTITUTION DATASET - SIXFORM AND FE INSTITUTE                               13
+                                                                                   04:01 Monday, November 30, 2026
+
+                                                 The CONTENTS Procedure
+
+                      Data Set Name        WORK.FINAL_INSTITUTION_DATA    Observations          54
+                      Member Type          DATA                           Variables             16
+                      Engine               PARQUET                        Indexes               0
+                      Created              11/30/2026 04:01:54            Deleted Observations  0
+                      Last Modified        11/30/2026 04:01:54            Compressed            NO
+                      Protection                                          Sorted                NO
+                      Data Set Type
+                      Label
+                      Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                    Engine/Host Dependent Information
+
+Filename           /tmp/work/r_3bc625a7229a44a68fd509d9da8101e4/work/61dcdaeb-47b1-4415-aa2e-0932c5ddabac/final_institution_data.parquet
+Inode Number       10383510
+Access Permission  rw-r--r--
+File Size (bytes)  14810
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                  #    Variable                   Type    Len    Format
+
+                                 12    Average_GLH_Per_Learner    Num       8    15.2
+                                 10    Average_Total_GLH          Num       8    15.2
+                                 13    Institute_Size             Char     32    $32.
+                                  1    Institute_Type             Char     32    $32.
+                                  4    Learners_1                 Num       8    BEST8.
+                                  6    Learners_2                 Num       8    BEST8.
+                                  8    Learners_3                 Num       8    BEST8.
+                                  2    Region                     Char     32    $32.
+                                  9    Total_GLH                  Num       8    15.2
+                                 15    Total_GLH_Per_Learner      Num       8
+                                  3    Total_GLH_Year_1           Num       8    BEST8.
+                                  5    Total_GLH_Year_2           Num       8    BEST8.
+                                  7    Total_GLH_Year_3           Num       8    BEST8.
+                                 11    Total_Learners             Num       8    15.2
+                                 16    Year                       Num       8
+                                 14    Year_id                    Num       8
+
+                           EFFECTS OF INSTITUTION_TYPE & INSTITUTION_SIZE ON GLH PER LEARNER                          14
+                                                                                   04:01 Monday, November 30, 2026
+
+
+                                                                                  Total_                   Total_
+                                                                                    GLH_    Learners_        GLH_
+ Obs    Institute_Type                      Region                                Year_1        1          Year_2
+
+   1    FE College                          West Midlands                        3337378        11048     3734023
+   2    FE College                          West Midlands                        3337378        11048     3734023
+   3    FE College                          West Midlands                        3337378        11048     3734023
+   4    FE College                          East Midlands                        3805003        10437     3579359
+   5    FE College                          East Midlands                        3805003        10437     3579359
+   6    FE College                          East Midlands                        3805003        10437     3579359
+   7    FE College                          London                               3564722        10707     3653463
+   8    FE College                          London                               3564722        10707     3653463
+   9    FE College                          London                               3564722        10707     3653463
+  10    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  11    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  12    FE College                          Yorkshire and The Humber             4021598        11061     4194442
+  13    FE College                          East of England                      4737804         9182     4667274
+  14    FE College                          East of England                      4737804         9182     4667274
+  15    FE College                          East of England                      4737804         9182     4667274
+  16    FE College                          South East                           5069447        10780     4262262
+  17    FE College                          South East                           5069447        10780     4262262
+  18    FE College                          South East                           5069447        10780     4262262
+  19    FE College                          South West                           5169650        13165     5353635
+  20    FE College                          South West                           5169650        13165     5353635
+  21    FE College                          South West                           5169650        13165     5353635
+  22    FE College                          North West                           2486095         8034     2407089
+  23    FE College                          North West                           2486095         8034     2407089
+  24    FE College                          North West                           2486095         8034     2407089
+  25    FE College                          North East                           2765418         7893     2354346
+  26    FE College                          North East                           2765418         7893     2354346
+  27    FE College                          North East                           2765418         7893     2354346
+  28    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  29    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  30    Sixth Form College                  Yorkshire and The Humber             1124940         2146     1104513
+  31    Sixth Form College                  North West                           1220872         2840     1094908
+  32    Sixth Form College                  North West                           1220872         2840     1094908
+  33    Sixth Form College                  North West                           1220872         2840     1094908
+  34    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  35    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  36    Sixth Form College                  West Midlands                        1350411         2463     1435804
+  37    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  38    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  39    Sixth Form College                  East Midlands                        1434879         3627     1468545
+  40    Sixth Form College                  East of England                      1567657         2943     1470128
+  41    Sixth Form College                  East of England                      1567657         2943     1470128
+  42    Sixth Form College                  East of England                      1567657         2943     1470128
+  43    Sixth Form College                  London                               1753139         3331     1657244
+  44    Sixth Form College                  London                               1753139         3331     1657244
+  45    Sixth Form College                  London                               1753139         3331     1657244
+  46    Sixth Form College                  South West                           1797297         4047     1961635
+  47    Sixth Form College                  South West                           1797297         4047     1961635
+  48    Sixth Form College                  South West                           1797297         4047     1961635
+  49    Sixth Form College                  South East                           1853131         4195     1951667
+  50    Sixth Form College                  South East                           1853131         4195     1951667
+  51    Sixth Form College                  South East                           1853131         4195     1951667
+  52    Sixth Form College                  North East                            741088         1890      788242
+  53    Sixth Form College                  North East                            741088         1890      788242
+  54    Sixth Form College                  North East                            741088         1890      788242
+
+
+                       Total_
+        Learners_        GLH_    Learners_                              Average_                          Average_GLH_
+ Obs        2          Year_3        3              Total_GLH          Total_GLH     Total_Learners        Per_Learner
+
+   1        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   2        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   3        12050     3302971         9792        10374372.00         3458124.00           32890.00             315.43
+   4        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   5        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   6        10462     3717359         9346        11101721.00         3700573.67           30245.00             367.06
+   7        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+   8        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+   9        11823     4051120         9930        11269305.00         3756435.00           32460.00             347.18
+  10         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  11         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  12         8183     3471014         7376        11687054.00         3895684.67           26620.00             439.03
+  13        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  14        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  15        11867     4479006        12954        13884084.00         4628028.00           34003.00             408.32
+  16        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  17        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  18        10927     4637534         8965        13969243.00         4656414.33           30672.00             455.44
+  19        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  20        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  21        15093     4946163         9979        15469448.00         5156482.67           38237.00             404.57
+  22         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  23         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  24         5308     2551939         5133         7445123.00         2481707.67           18475.00             402.98
+  25         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  26         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  27         5027     2334201         5361         7453965.00         2484655.00           18281.00             407.74
+  28         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  29         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  30         2662     1099898         2524         3329351.00         1109783.67            7332.00             454.08
+  31         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  32         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  33         2663     1167892         2926         3483672.00         1161224.00            8429.00             413.30
+  34         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  35         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  36         2679     1324879         2768         4111094.00         1370364.67            7910.00             519.73
+  37         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  38         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  39         3002     1475512         2945         4378936.00         1459645.33            9574.00             457.38
+  40         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  41         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  42         3117     1559961         3432         4597746.00         1532582.00            9492.00             484.38
+  43         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  44         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  45         4273     1708367         4399         5118750.00         1706250.00           12003.00             426.46
+  46         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  47         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  48         3813     1825439         4170         5584371.00         1861457.00           12030.00             464.20
+  49         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  50         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  51         3488     1927097         4641         5731895.00         1910631.67           12324.00             465.10
+  52         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+  53         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+  54         1742      749429         1374         2278759.00          759586.33            5006.00             455.21
+
+                                                      Total_
+                                                       GLH_
+                                            Year_      Per_
+ Obs    Institute_Size                        id     Learner    Year
+
+   1    Large                                  1     302.080      1
+   2    Large                                  1     309.877      2
+   3    Large                                  1     337.313      3
+   4    Large                                  2     364.569      1
+   5    Large                                  2     342.130      2
+   6    Large                                  2     397.749      3
+   7    Large                                  3     332.934      1
+   8    Large                                  3     309.013      2
+   9    Large                                  3     407.968      3
+  10    Large                                  4     363.584      1
+  11    Large                                  4     512.580      2
+  12    Large                                  4     470.582      3
+  13    Large                                  5     515.988      1
+  14    Large                                  5     393.299      2
+  15    Large                                  5     345.762      3
+  16    Large                                  6     470.264      1
+  17    Large                                  6     390.067      2
+  18    Large                                  6     517.293      3
+  19    Large                                  7     392.681      1
+  20    Large                                  7     354.710      2
+  21    Large                                  7     495.657      3
+  22    Large-medium                           8     309.447      1
+  23    Large-medium                           8     453.483      2
+  24    Large-medium                           8     497.163      3
+  25    Large-medium                           9     350.363      1
+  26    Large-medium                           9     468.340      2
+  27    Large-medium                           9     435.404      3
+  28    Medium                                10     524.203      1
+  29    Medium                                10     414.918      2
+  30    Medium                                10     435.776      3
+  31    Medium                                11     429.885      1
+  32    Medium                                11     411.156      2
+  33    Medium                                11     399.143      3
+  34    Medium                                12     548.279      1
+  35    Medium                                12     535.948      2
+  36    Medium                                12     478.641      3
+  37    Medium                                13     395.610      1
+  38    Medium                                13     489.189      2
+  39    Medium                                13     501.023      3
+  40    Medium                                14     532.673      1
+  41    Medium                                14     471.648      2
+  42    Medium                                14     454.534      3
+  43    Medium                                15     526.310      1
+  44    Medium                                15     387.841      2
+  45    Medium                                15     388.353      3
+  46    Medium                                16     444.106      1
+  47    Medium                                16     514.460      2
+  48    Medium                                16     437.755      3
+  49    Medium                                17     441.748      1
+  50    Medium                                17     559.538      2
+  51    Medium                                17     415.233      3
+  52    Small-medium                          18     392.110      1
+  53    Small-medium                          18     452.493      2
+  54    Small-medium                          18     545.436      3
+
+                           EFFECTS OF INSTITUTION_TYPE & INSTITUTION_SIZE ON GLH PER LEARNER                          15
+                                                                                   04:01 Monday, November 30, 2026
+
+------------------------------------ Institute_Type=FE College Institute_Size=Large ------------------------------------
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : Total_GLH_Per_Learner
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           21     396.4809352      72.2149701     302.0798335     517.2932515
+                           ------------------------------------------------------------------
+
+
+-------------------------------- Institute_Type=FE College Institute_Size=Large-medium ---------------------------------
+
+                                       Analysis Variable : Total_GLH_Per_Learner
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           6     419.0334615      73.0958732     309.4467264     497.1632574
+                           -----------------------------------------------------------------
+
+
+------------------------------- Institute_Type=Sixth Form College Institute_Size=Medium --------------------------------
+
+                                       Analysis Variable : Total_GLH_Per_Learner
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           24     464.0820749      55.1951376     387.8408612     559.5375573
+                           ------------------------------------------------------------------
+
+
+---------------------------- Institute_Type=Sixth Form College Institute_Size=Small-medium -----------------------------
+
+                                       Analysis Variable : Total_GLH_Per_Learner
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           3     463.3461812      77.2370321     392.1100529     545.4359534
+                           -----------------------------------------------------------------
+
+                           EFFECTS OF INSTITUTION_TYPE & INSTITUTION_SIZE ON GLH PER LEARNER                          16
+                                                                                   04:01 Monday, November 30, 2026
+
+PROC GPLOT Output
+Data: WORK.MEANS
+
+Variables: Institute_Type, Institute_Size, _TYPE_, _FREQ_, mean
+
+Institute_Type  Institute_Size      _TYPE_      _FREQ_        mean
+--------------  --------------  ----------  ----------  ----------
+    FE College           Large           0          21  396.4809351654
+    FE College    Large-medium           0           6  419.0334614634
+Sixth Form College          Medium           0          24  464.0820749374
+Sixth Form College    Small-medium           0           3  463.3461812147
+
+_TYPE_: N=4, Min=0, Max=0, Mean=0.0000, Sum=0
+_FREQ_: N=4, Min=3, Max=24, Mean=13.5000, Sum=54
+mean: N=4, Min=396.4809351654218, Max=464.08207493744857, Mean=435.7357, Sum=1742.9426527810183
+                           EFFECTS OF INSTITUTION_TYPE & INSTITUTION_SIZE ON GLH PER LEARNER                          17
+                                                                                   04:01 Monday, November 30, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information                     
+
+                            Class             Levels  Values                                
+                            --------------  --------  --------------------------------------
+                            Institute_Type         2  FE College Sixth Form College         
+                            Institute_Size         4  Large Large-medium Medium Small-medium
+
+                                         Number of Observations Read        54
+                                         Number of Observations Used        54
+
+                                                   The GLM Procedure
+                                       Dependent Variable: Total_GLH_Per_Learner                 
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   3      55122.3592   18374.1197      4.31    0.0088
+                       Error                  50     213015.7638    4260.3153                    
+                       Corrected Total        53     268138.1231                                 
+
+                               R-Square  Coeff Var  Root MSE  Total_GLH_Per_Learner Mean
+                               --------  ---------  --------  --------------------------
+                               0.205574   15.08299  65.27109                    432.7465
+
+                 Source                               DF    Type I SS  Mean Square   F Value    Pr > F
+                 -----------------------------  --------  -----------  -----------  --------  --------
+                 Institute_Type                        1  52747.37173  52747.37173     12.38    0.0009
+                 Institute_Size                        2   2374.98750   1187.49375      0.28    0.7579
+                 Institute_Type*Institute_Size         0      0.00000            .                    
+
+                 Source                               DF  Type III SS  Mean Square   F Value    Pr > F
+                 -----------------------------  --------  -----------  -----------  --------  --------
+                 Institute_Type                        0     0.000000     0.000000                    
+                 Institute_Size                        2  2374.987503  1187.493752      0.28    0.7579
+                 Institute_Type*Institute_Size         0     0.000000     0.000000                    
+
+                                                  Least Squares Means           
+
+                                                           Total_GLH_Per_Learner
+                                       Institute_Type                     LSMEAN
+                                       ------------------  ---------------------
+                                       FE College                        Non-est
+                                       Sixth Form College                Non-est
+
+                                                  Least Squares Means         
+
+                                                         Total_GLH_Per_Learner
+                                         Institute_Size                 LSMEAN
+                                         --------------  ---------------------
+                                         Large                         Non-est
+                                         Large-medium                  Non-est
+                                         Medium                        Non-est
+                                         Small-medium                  Non-est
+
+                                                  Least Squares Means                   
+
+                                                                   Total_GLH_Per_Learner
+                               Institute_Type      Institute_Size                 LSMEAN
+                               ------------------  --------------  ---------------------
+                               FE College          Large                     396.4809352
+                               FE College          Large-medium              419.0334615
+                               Sixth Form College  Medium                    464.0820749
+                               Sixth Form College  Small-medium              463.3461812
+

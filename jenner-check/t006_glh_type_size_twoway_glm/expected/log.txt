@@ -1,0 +1,670 @@
+1          /* mock input files for the bundle: same columns as IMAT5168-6FORM.csv / IMAT5168-FE.csv */
+2          filename mk 'IMAT5168-6FORM.csv';
+NOTE: Fileref MK assigned to IMAT5168-6FORM.csv.
+3          data _null_;
+4           file mk;
+5           put 'Institute_Type,Region,Total_GLH_Year_1,Learners_1,Total_GLH_Year_2,Learners_2,Total_GLH_Year_3,Learners_3';
+6           put 'Sixth Form College,North East,741088,1890,788242,1742,749429,1374';
+7           put 'Sixth Form College,North West,1220872,2840,1094908,2663,1167892,2926';
+8           put 'Sixth Form College,Yorkshire and The Humber,1124940,2146,1104513,2662,1099898,2524';
+9           put 'Sixth Form College,East Midlands,1434879,3627,1468545,3002,1475512,2945';
+10          put 'Sixth Form College,West Midlands,1350411,2463,1435804,2679,1324879,2768';
+11          put 'Sixth Form College,East of England,1567657,2943,1470128,3117,1559961,3432';
+12          put 'Sixth Form College,London,1753139,3331,1657244,4273,1708367,4399';
+13          put 'Sixth Form College,South East,1853131,4195,1951667,3488,1927097,4641';
+14          put 'Sixth Form College,South West,1797297,4047,1961635,3813,1825439,4170';
+15          put 'Total,,9000000,20000,9100000,20100,9200000,20200';
+16         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref mk (/tmp/work/r_3bc625a7229a44a68fd509d9da8101e4/IMAT5168-6FORM.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         filename mk 'IMAT5168-FE.csv';
+NOTE: Fileref MK assigned to IMAT5168-FE.csv.
+19         data _null_;
+20          file mk;
+21          put 'Institute_Type,Region,Total_GLH_Year_1,Learners_1,Total_GLH_Year_2,Learners_2,Total_GLH_Year_3,Learners_3' '0D'x;
+22          put 'FE College,North East,2765418,7893,2354346,5027,2334201,5361' '0D'x;
+23          put 'FE College,North West,2486095,8034,2407089,5308,2551939,5133' '0D'x;
+24          put 'FE College,Yorkshire and The Humber,4021598,11061,4194442,8183,3471014,7376' '0D'x;
+25          put 'FE College,East Midlands,3805003,10437,3579359,10462,3717359,9346' '0D'x;
+26          put 'FE College,West Midlands,3337378,11048,3734023,12050,3302971,9792' '0D'x;
+27          put 'FE College,East of England,4737804,9182,4667274,11867,4479006,12954' '0D'x;
+28          put 'FE College,London,3564722,10707,3653463,11823,4051120,9930' '0D'x;
+29          put 'FE College,South East,5069447,10780,4262262,10927,4637534,8965' '0D'x;
+30          put 'FE College,South West,5169650,13165,5353635,15093,4946163,9979' '0D'x;
+31          put 'Total,,30000000,70000,30500000,70500,31000000,71000' '0D'x;
+32         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref mk (/tmp/work/r_3bc625a7229a44a68fd509d9da8101e4/IMAT5168-FE.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33
+34         /* cap input rows for the captured run */
+35         options obs=100;
+NOTE: Option OBS changed to 100.
+36
+37         /********************************************************************************/
+38         	/*Directory :
+39         	Author: Juny Maria John									Date: 14/04/23
+40         	Title:	P2743266-CODE.sas							Version: 1.0
+41         	Email: P2743266@my365.dmu.ac.uk						Course: IMAT5168
+42         	Purpose:To use SAS to examine the effect of region, institution type, institution size and year on GLH per learner.
+43                    To conduct a suitable analysis to determine by institution type and by size, the effect of region and year on GLH per learner.																		*/
+44
+45         /*Input data file -----------------
+46         IMAT5168-FE.csv
+47         IMAT5168-6FORM.csv
+48
+49         /* Input variables -----------------------------
+50         Institute_Type = Institution Type (Character variable)
+51         Region = Region (Character variable)
+52         Total_GLH_Year_1 = Total Guided Learning Hours for Year 1
+53         Learners_1 = Total Learners for Year 1
+54         Total_GLH_Year_2 = Total Guided Learning Hours for Year 2
+55         Learners_2 =Total Learners for Year 2
+56         Total_GLH_Year_3 = Total Guided Learning Hours for Year 3
+57         Learners_3 =Total Learners for Year 3
+58         */
+59
+60         /*  Created variables -------------------------------------
+61         Total_GLH = Total count of Guided Learning Hours across all years
+62         Average_Total_GLH = Average of Total count of Guided Learning Hours across all years
+63         Total_Learners = Total count of Learners all years
+64         Total_GLH_Per_Learners_1 = Total Guided Learning Hours Per Learner for year 1
+65         Total_GLH_Per_Learners_2 = Total Guided Learning Hours Per Learner for year 2
+66         Total_GLH_Per_Learners_3 = Total Guided Learning Hours Per Learner for year 3
+67         Average_GLH_Per_Learner = Average of Guided Learning Hours Per Learner for all years
+68         Institute_Size = Institute Size (Character variable)
+69         Year_id = Year ID
+70         Total_GLH_Per_Learner = Transposed Guided Learning Hours per Learner
+71         Year = Year(Not Successive years but here assumed as X = 1,2,3 )
+72
+73         /*  Declaring macro variables ------------------------------------------
+74         %let cont_Total_GLH_Per_Learner = Total_GLH_Per_Learner;
+75         %let cat_Institute = Institute_Type;
+76         %let cat_Region = Region;
+77         %let cat_Institute_Size = Institute_Size;
+78         %let cat_Year= Year;
+79
+80         ********************************************************************************/
+81
+82         /*****************************************************************/
+83         /************************  DATA PREPROCESSING  *******************/
+84         /*** Import raw Sixform & FE Institute csv files for Analysis ****/
+85         /*****************************************************************/
+86
+87         /*filelocation*/
+88         filename FE 'IMAT5168-FE.csv';
+NOTE: Fileref FE assigned to IMAT5168-FE.csv.
+89
+90         data sixform_original;
+91         	infile 'IMAT5168-6FORM.csv' delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2;
+92
+93         	/*customize the way that data is displayed in output*/
+94         	format Institute_Type $32.;
+95         	format Region $32.;
+96         	format Total_GLH_Year_1 best8.;
+97         	format Learners_1 best8.;
+98         	format Total_GLH_Year_2 best8.;
+99         	format Learners_2 best8.;
+100        	format Total_GLH_Year_3 best8.;
+101        	format Learners_3 best8.;
+102
+103        	/*specifies the column in the file that should be read*/
+104        	input	Institute_Type	: $32.
+105        		Region			: $32.
+106        		Total_GLH_Year_1
+107        		Learners_1
+108        		Total_GLH_Year_2
+109        		Learners_2
+110        		Total_GLH_Year_3
+111        		Learners_3;
+112        run;
+NOTE: DATA WORK.SIXFORM_ORIGINAL
+
+NOTE: Reading from fileref IMAT5168-6FORM.csv (IMAT5168-6FORM.csv)
+
+NOTE: 10 records were read from the infile 'IMAT5168-6FORM.csv'.
+NOTE: The data set WORK.SIXFORM_ORIGINAL has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+113
+114        /*Checking the contents*/
+115        ods exclude enginehost;
+116        proc contents data=sixform_original order=varnum;
+117        title 'SIXFORM- CONTENTS';
+118        run;
+NOTE: PROC CONTENTS data=WORK.SIXFORM_ORIGINAL
+
+119        ods select all;
+120
+121        data furthereducation_original;
+122        	LENGTH
+123        		Institute_Type $32
+124        		Region $ 32
+125        		Total_GLH_Year_1 8
+126        		Learners_1 8
+127        		Total_GLH_Year_2 8
+128        		Learners_2 8
+129        		Total_GLH_Year_3 8
+130        		Learners_3 8;
+131
+132        	FORMAT
+133        		Institute_Type $CHAR32.
+134        		Region $CHAR32.
+135        		Total_GLH_Year_1 best8.
+136        		Learners_1 best12.
+137        		Total_GLH_Year_2 best8.
+138        		Learners_2 best8.
+139        		Total_GLH_Year_3 best8.
+140        		Learners_3 best8.;
+141
+142        	INFILE FE
+143        		lrecl=108
+144        		encoding= "WLATIN1"
+145        		termstr= CRLF
+146        		dlm=','
+147        		missover
+148        		dsd
+149        		firstobs=2;
+150
+151        	INPUT	Institute_Type	: $32.
+152        		Region			: $32.
+153        		Total_GLH_Year_1 : BEST8.
+154        		Learners_1 : BEST8.
+155        		Total_GLH_Year_2 :BEST8.
+156        		Learners_2:BEST8.
+157        		Total_GLH_Year_3:BEST8.
+158        		Learners_3:BEST8.
+159        	;
+160        run;
+NOTE: DATA WORK.FURTHEREDUCATION_ORIGINAL
+
+NOTE: Reading from fileref FE (IMAT5168-FE.csv)
+
+NOTE: 10 records were read from the infile FE.
+NOTE: The data set WORK.FURTHEREDUCATION_ORIGINAL has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+161
+162        /*Checking the contents*/
+163        ods exclude enginehost;
+164        proc contents data=furthereducation_original order=varnum;
+165        title 'FE - CONTENTS';
+166        run;
+NOTE: PROC CONTENTS data=WORK.FURTHEREDUCATION_ORIGINAL
+
+167        ods select all;
+168
+169
+170        /*****************************************************************/
+171        /************************  DATA CLEANING  ************************/
+172        /******************** Modifying Raw CSV files ********************/
+173        /*****************************************************************/
+174
+175        /*Cleaning Sixthform based on Institute_type - retaining Sixform Institute only */
+176        data sixform;
+177        	set sixform_original;
+178        	if (Institute_Type ^= 'Sixth Form College') then delete;
+179        run;
+NOTE: DATA WORK.SIXFORM
+
+
+NOTE: There were 10 observations read from the data set WORK.SIXFORM_ORIGINAL.
+NOTE: The data set WORK.SIXFORM has 9 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+180
+181        /*Printing table to check contents*/
+182        proc print data=sixform;
+183        title 'SIX FORM INSTITUIONS';
+184        run;
+NOTE: PROC PRINT data=WORK.SIXFORM
+
+NOTE: PROC PRINT completed: 9 observations printed, 8 variables
+185
+186        /*Cleaning Sixthform based on Institute_type - removing Sixform Institute only */
+187        data sixform_total;
+188        	set sixform_original;
+189        	if Institute_Type = 'Sixth Form College' then delete;
+190        run;
+NOTE: DATA WORK.SIXFORM_TOTAL
+
+
+NOTE: There were 10 observations read from the data set WORK.SIXFORM_ORIGINAL.
+NOTE: The data set WORK.SIXFORM_TOTAL has 1 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192        /*Renaming column-Region and dropping blank column*/
+193        data sixform_total_format;
+194        	set sixform_total (rename= (Institute_Type = Region)drop=Region);
+195        	if Region ='Total' then delete;
+196        run;
+NOTE: DATA WORK.SIXFORM_TOTAL_FORMAT
+
+
+NOTE: There were 1 observations read from the data set WORK.SIXFORM_TOTAL.
+NOTE: The data set WORK.SIXFORM_TOTAL_FORMAT has 0 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+197
+198        /*Printing table to check contents*/
+199        proc print data=sixform_total_format;
+200        title 'SIXFORM - REGIONS DETAILS';
+201        run;
+NOTE: PROC PRINT data=WORK.SIXFORM_TOTAL_FORMAT
+
+NOTE: No observations in data set WORK.SIXFORM_TOTAL_FORMAT.
+202
+203        /*Cleaning FE based on Institute_type - retaining FE Institute only */
+204        data furthereducation;
+205        	set furthereducation_original;
+206        	if Region='' then delete;
+207        run;
+NOTE: DATA WORK.FURTHEREDUCATION
+
+
+NOTE: There were 10 observations read from the data set WORK.FURTHEREDUCATION_ORIGINAL.
+NOTE: The data set WORK.FURTHEREDUCATION has 9 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+208
+209        /*Printing table to check contents*/
+210        proc print data=furthereducation;
+211        title 'FE INSTITUIONS';
+212        run;
+NOTE: PROC PRINT data=WORK.FURTHEREDUCATION
+
+NOTE: PROC PRINT completed: 9 observations printed, 8 variables
+213
+214        /*Cleaning FE based on Institute_type - removing FE Institute only */
+215        data furthereducation_total;
+216        	set furthereducation_original;
+217        	if Institute_Type = 'FE College' then delete;
+218        run;
+NOTE: DATA WORK.FURTHEREDUCATION_TOTAL
+
+
+NOTE: There were 10 observations read from the data set WORK.FURTHEREDUCATION_ORIGINAL.
+NOTE: The data set WORK.FURTHEREDUCATION_TOTAL has 1 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+219
+220        /*Renaming column-Region and dropping blank column*/
+221        data furthereducation_total_format;
+222        	set furthereducation_total (rename= (Institute_Type = Region)drop=Region);
+223        run;
+NOTE: DATA WORK.FURTHEREDUCATION_TOTAL_FORMAT
+
+
+NOTE: There were 1 observations read from the data set WORK.FURTHEREDUCATION_TOTAL.
+NOTE: The data set WORK.FURTHEREDUCATION_TOTAL_FORMAT has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+224
+225        /*Printing table to check contents*/
+226        proc print data=sixform_total_format;
+227        title 'FE - REGIONS DETAILS';
+228        run;
+NOTE: PROC PRINT data=WORK.SIXFORM_TOTAL_FORMAT
+
+NOTE: No observations in data set WORK.SIXFORM_TOTAL_FORMAT.
+229
+230        /*Combining datasets- Sixform and FE Insitution*/
+231        data merged_combined_data;
+232        	merge sixform furthereducation;
+233        	by Institute_Type;
+234        run;
+NOTE: DATA WORK.MERGED_COMBINED_DATA
+
+
+NOTE: There were 9 observations read from the data set WORK.SIXFORM.
+NOTE: There were 9 observations read from the data set WORK.FURTHEREDUCATION.
+NOTE: The data set WORK.MERGED_COMBINED_DATA has 18 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+235
+236        /*Checking the contents*/
+237        ods exclude enginehost;
+238        proc contents data=merged_combined_data order=varnum;
+239        title 'MERGED SIXFORM & FE - CONTENTS';
+240        run;
+NOTE: PROC CONTENTS data=WORK.MERGED_COMBINED_DATA
+
+241        ods select all;
+242
+243        /*Adding Institute_Size Category to the merged Sixform and FE Insitution*/
+244        data combined_data_size;
+245        	set merged_combined_data;
+246
+247        	/*Formatting columns holding GLH per learners across years and its average */
+248        	format   Total_GLH Average_Total_GLH Total_Learners Total_GLH_Per_Learners_1 Total_GLH_Per_Learners_2 Total_GLH_Per_Learners_3 Average_GLH_Per_Learner 15.2;
+249
+250        	/*Creating new column for category- Institute Size*/
+251        	format 'Institute_Size'n $32.;
+252
+253        	/*Calculations to obtain Total & Average GLH ,GLH &  Average per learners and Total Learners*/
+254        	Total_GLH = Total_GLH_Year_1 +Total_GLH_Year_2+Total_GLH_Year_3;
+255        	Average_Total_GLH =(Total_GLH_Year_1 +Total_GLH_Year_2+Total_GLH_Year_3)/3;
+256        	Total_Learners = 	Learners_1 + Learners_2 + Learners_3;
+257
+258        	Total_GLH_Per_Learners_1 = Total_GLH_Year_1 / Learners_1;
+259        	Total_GLH_Per_Learners_2 = Total_GLH_Year_2 / Learners_2;
+260        	Total_GLH_Per_Learners_3 = Total_GLH_Year_3 / Learners_3;
+261        	Average_GLH_Per_Learner =Total_GLH/Total_Learners;
+262
+263        	/*Comparing the Total GLH and segregating to categories*/
+264        	if Average_Total_GLH > 3000000 then Institute_Size = "Large";
+265        	else if Average_Total_GLH > 2000000 and Average_Total_GLH <= 3000000 then Institute_Size = "Large-medium";
+266        	else if Average_Total_GLH > 1000000 and Average_Total_GLH <= 2000000 then Institute_Size = "Medium";
+267        	else if Average_Total_GLH > 500000 and Average_Total_GLH <= 1000000 then Institute_Size = "Small-medium";
+268        	else Institute_Size = "Small";
+269        run;
+NOTE: DATA WORK.COMBINED_DATA_SIZE
+
+
+NOTE: There were 18 observations read from the data set WORK.MERGED_COMBINED_DATA.
+NOTE: The data set WORK.COMBINED_DATA_SIZE has 18 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+270
+271        /*Sorting data based on Average Total GLH*/
+272        proc sort data=combined_data_size;
+273        	by Average_Total_GLH;
+274        run;
+NOTE: PROC SORT data=WORK.COMBINED_DATA_SIZE
+
+NOTE: There were 18 observations read from the data set WORK.COMBINED_DATA_SIZE.
+NOTE: The data set WORK.COMBINED_DATA_SIZE has 18 observations and 16 variables.
+NOTE: PROC SORT statement used.
+275
+276        /*Printing table with Institution Size to check contents*/
+277        proc print data=combined_data_size;
+278        title 'SIXFORM & FE INSTITUTIONS';
+279        run;
+NOTE: PROC PRINT data=WORK.COMBINED_DATA_SIZE
+
+NOTE: PROC PRINT completed: 18 observations printed, 16 variables
+280
+281        /*Checking the contents*/
+282        ods exclude enginehost;
+283        proc contents data=combined_data_size order=varnum;
+284        title 'SIXFORM & FE INSTITUTIONS - CONTENTS';
+285        run;
+NOTE: PROC CONTENTS data=WORK.COMBINED_DATA_SIZE
+
+286        ods select all;
+287
+288        /**************** to cleaning data for analysis ******************/
+289        /*****************************************************************/
+290
+291        /* Checking missing value based on Institution Type and region */
+292        proc freq data=combined_data_size;
+293        	tables Institute_Type*Region / missing;
+294        	tables Institute_Type Region / missing;
+295        	title 'FREQUENCY OF MISSING VALUES BASED ON INSTITUTE TYPE & REGION';
+296        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+297
+298        /*Checking for outliers - Here using box plot */
+299        proc sgplot data=combined_data_size;
+300        	vbox Average_GLH_Per_Learner / category=Institute_Type group= Region;
+301        	keylegend;
+302        	title 'DISTRIBUTION OF GLH PER LEARNER VS INSTITUTE TYPE';
+303        run;
+NOTE: PROC SGPLOT data=WORK.COMBINED_DATA_SIZE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+304
+305        /*****************************************************************/
+306        /*********************  HANDLING MISSING VALUES  *****************/
+307        /******** Deleting missing values but retaining outliers *********/
+308        /*****************************************************************/
+309
+310        /*Cleaning columns with missing data*/
+311        data cleaned_combined_data_size;
+312        	set combined_data_size;
+313        	if Total_GLH_Year_1='.' then delete;
+314        	if Total_GLH_Year_3='.' then delete;
+315        run;
+NOTE: DATA WORK.CLEANED_COMBINED_DATA_SIZE
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      313:22   314:22
+
+NOTE: There were 18 observations read from the data set WORK.COMBINED_DATA_SIZE.
+NOTE: The data set WORK.CLEANED_COMBINED_DATA_SIZE has 18 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+316
+317        /*Printing table with Institution Size to check contents */
+318        proc print data=cleaned_combined_data_size;
+319        title 'SIXFORM & FE INSTITUTIONS - CLEANED';
+320        run;
+NOTE: PROC PRINT data=WORK.CLEANED_COMBINED_DATA_SIZE
+
+NOTE: PROC PRINT completed: 18 observations printed, 16 variables
+321
+322        /*Prove missing values is deleted*/
+323        ods noproctitle;
+324        title 'CHECK MISSING VALUES IN SIXFORM & FE INSTITUTIONS';
+325
+326        /*Checking missing values based on institute_type , size and region */
+327        proc means data= cleaned_combined_data_size n nmiss min q1 median q3 max range;
+328        	class Institute_Type Institute_Size Region;
+329        	var Average_GLH_Per_Learner;
+330        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+331        title;
+332        ods proctitle;
+333
+334
+335        /*****************************************************************/
+336        /***********************  FEATURE ENGINEERING  *******************/
+337        /*************  Extracting Year from existing column  ************/
+338        /*****************************************************************/
+339
+340        /*Sorting data in default setting(descending) */
+341        proc sort data=cleaned_combined_data_size;
+342        	by Institute_Size;
+343        run;
+NOTE: PROC SORT data=WORK.CLEANED_COMBINED_DATA_SIZE
+
+NOTE: There were 18 observations read from the data set WORK.CLEANED_COMBINED_DATA_SIZE.
+NOTE: The data set WORK.CLEANED_COMBINED_DATA_SIZE has 18 observations and 16 variables.
+NOTE: PROC SORT statement used.
+344
+345        /*Printing table sorted with Institution Size to check contents*/
+346        proc print data=cleaned_combined_data_size;
+347        title 'SORTING SIXFORM & FE INSTITUTIONS BASED ON INSTITUTE SIZE';
+348        run;
+NOTE: PROC PRINT data=WORK.CLEANED_COMBINED_DATA_SIZE
+
+NOTE: PROC PRINT completed: 18 observations printed, 16 variables
+349
+350        /*Declaring year variable and assigning ID */
+351        data year_complete_combined_data;
+352        	set cleaned_combined_data_size;
+353        	/*Declaring ID to variable*/
+354        	Year_id = _n_;
+355        run;
+NOTE: DATA WORK.YEAR_COMPLETE_COMBINED_DATA
+
+
+NOTE: There were 18 observations read from the data set WORK.CLEANED_COMBINED_DATA_SIZE.
+NOTE: The data set WORK.YEAR_COMPLETE_COMBINED_DATA has 18 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+356
+357        /*Transposing the columns of Total_GLH_Per_Learners_X to rows along with ID*/
+358        proc transpose data= year_complete_combined_data out= Year_id_table;
+359        	by Year_id;
+360        	var Total_GLH_Per_Learners_1 Total_GLH_Per_Learners_2 Total_GLH_Per_Learners_3;
+361        run;
+NOTE: PROC TRANSPOSE data=WORK.YEAR_COMPLETE_COMBINED_DATA
+
+NOTE: The data set WORK.YEAR_ID_TABLE has 54 observations and 3 variables.
+362
+363        /*Sorting table based on the Year_id and _NAME_*/
+364        proc sort data=Year_id_table;
+365        	by Year_id _NAME_;
+366        run;
+NOTE: PROC SORT data=WORK.YEAR_ID_TABLE
+
+NOTE: There were 54 observations read from the data set WORK.YEAR_ID_TABLE.
+NOTE: The data set WORK.YEAR_ID_TABLE has 54 observations and 3 variables.
+NOTE: PROC SORT statement used.
+367
+368        /*Extract numerical value from the column _NAME_ to obtain Year - Here considered as 1 2 3 */
+369        data extract_year;
+370        	set Year_id_table;
+371        	*format 'Year'n $32.;
+372        	Year = input(substr(_NAME_,24), best.);
+373        run;
+NOTE: DATA WORK.EXTRACT_YEAR
+
+
+NOTE: There were 54 observations read from the data set WORK.YEAR_ID_TABLE.
+NOTE: The data set WORK.EXTRACT_YEAR has 54 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+374
+375        /*Removing the _NAME_ column and renaming column Total_GLH_Per_Learner */
+376        data cleaned_year;
+377        	set extract_year;
+378        	rename COL1 = Total_GLH_Per_Learner;
+379        	drop _NAME_;
+380        run;
+NOTE: DATA WORK.CLEANED_YEAR
+
+
+NOTE: There were 54 observations read from the data set WORK.EXTRACT_YEAR.
+NOTE: The data set WORK.CLEANED_YEAR has 54 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+381
+382        /*Merge the feature engineered variables to final dataset(transposed) */
+383        data final_Institution_data;
+384        	merge year_complete_combined_data cleaned_year;
+385        	by Year_id;
+386        	drop  Total_GLH_Per_Learners_1 Total_GLH_Per_Learners_2 Total_GLH_Per_Learners_3;
+387        run;
+NOTE: DATA WORK.FINAL_INSTITUTION_DATA
+
+
+NOTE: There were 18 observations read from the data set WORK.YEAR_COMPLETE_COMBINED_DATA.
+NOTE: There were 54 observations read from the data set WORK.CLEANED_YEAR.
+NOTE: The data set WORK.FINAL_INSTITUTION_DATA has 54 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+388
+389        /*Printing Final dataset for Analysis*/
+390        proc print data=final_Institution_data;
+391        title 'COMPLETE INSTITUTION DATASET - SIXFORM AND FE INSTITUTE';
+392        run;
+NOTE: PROC PRINT data=WORK.FINAL_INSTITUTION_DATA
+
+NOTE: PROC PRINT completed: 54 observations printed, 16 variables
+393
+394        /*Checking the Final Dataset before Analysis*/
+395        proc contents data= final_Institution_data;
+396
+397        /*****************************************************************/
+398
+399        /*Declaring macro variables */
+400        %let cont_Total_GLH_Per_Learner = Total_GLH_Per_Learner;
+401        %let cat_Institute = Institute_Type;
+402        %let cat_Region = Region;
+403        %let cat_Institute_Size = Institute_Size;
+404        %let cat_Year= Year;
+405
+406        /*********************************************************************/
+407
+408        proc sort data=final_Institution_data;
+NOTE: PROC CONTENTS data=WORK.FINAL_INSTITUTION_DATA
+
+409        	by  Institute_Type Institute_Size;
+410        run;
+NOTE: PROC SORT data=WORK.FINAL_INSTITUTION_DATA
+
+NOTE: There were 54 observations read from the data set WORK.FINAL_INSTITUTION_DATA.
+NOTE: The data set WORK.FINAL_INSTITUTION_DATA has 54 observations and 16 variables.
+NOTE: PROC SORT statement used.
+411        proc print data=final_Institution_data;
+412        title 'EFFECTS OF INSTITUTION_TYPE & INSTITUTION_SIZE ON GLH PER LEARNER';
+413        run;
+NOTE: PROC PRINT data=WORK.FINAL_INSTITUTION_DATA
+
+NOTE: PROC PRINT completed: 54 observations printed, 16 variables
+414
+415        /*obtaining the mean of Institute_Type and Institute_Size*/
+416        proc means
+417        	data= final_Institution_data;
+418        	var &cont_Total_GLH_Per_Learner.;
+419        	by &cat_Institute. &cat_Institute_Size.;
+420        	output out=means mean=mean;
+421        run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.MEANS has 4 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+422
+423        /* create a profile plot */
+424        /*The overlapping produced from graph shows that the 2 independent variables have interaction*/
+425        proc gplot
+426        	data=means;
+427        	plot mean*&cat_Institute.=&cat_Institute_Size./ vaxis = 100 to 550 by 50;
+428            title 'THE INTERACTION OF INSTITUTE TYPE & ';
+429            symbol i=join;
+430        run;
+NOTE: PROC GPLOT data=WORK.MEANS
+
+431
+432        /*Proc glm using interaction term*/
+433        proc glm
+434        	data= final_Institution_data;
+435        	class &cat_Institute. &cat_Institute_Size.;
+436        	model &cont_Total_GLH_Per_Learner.=&cat_Institute. &cat_Institute_Size. Institute_Type*Institute_Size; /* includes interaction */
+437        	lsmeans &cat_Institute. &cat_Institute_Size. &cat_Institute.*&cat_Institute_Size.;
+438        	output out=interact p=predicted r=residual;
+439        run;
+NOTE: PROC GLM data=WORK.FINAL_INSTITUTION_DATA
+
+NOTE: OUTPUT dataset written to: WORK.INTERACT
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+440        /*For checking the interaction term:
+441        Look for Institute_type*Institute_size which is 0.0028 which is <0.05- Therefore concluded
+442        There is interaction.*/
+443
+444        /* if you use proc glm alone, the program does not terminate so use 'quit;' here */
+NOTE: ODS plot written: ./ods_output/gplot_basic.svg
+NOTE: ODS plot written: ./ods_output/glm_intplot.svg
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_Institute_Type.svg
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_Institute_Size.svg
+NOTE: ODS plot written: ./ods_output/glm_lsmeans_Institute_Type_Institute_Size.svg
