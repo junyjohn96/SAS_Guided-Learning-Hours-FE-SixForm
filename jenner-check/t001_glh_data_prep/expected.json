@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-30T04:02:10.443399Z",
+  "_captured_run_id": "r_ac48bd8f40a14b88a83ab50400e2fcf1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 54 observations read from the data set WORK.CLEANED_YEAR.",
+    "NOTE: There were 18 observations read from the data set WORK.YEAR_COMPLETE_COMBINED_DATA."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
